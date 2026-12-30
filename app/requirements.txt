@@ -1,2 +1,9 @@
+# pyaes is vendored as pure Python under src/main/python/pyaes.
+# Install the Telegram clients without dependency resolution, then list their
+# runtime dependencies explicitly so Chaquopy doesn't try to build pyaes from sdist.
+--no-deps
 Telethon==1.45.0
 Pyrogram==2.0.106
+rsa==4.9.1
+pyasn1==0.6.1
+PySocks==1.7.1
