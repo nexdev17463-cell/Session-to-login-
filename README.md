@@ -1,34 +1,37 @@
 # SessionGram
 
-An Android Telegram client experiment focused on importing **the user's own** Telethon and Pyrogram session strings.
+An Android Telegram-client experiment focused on importing **the user's own** Telethon and Pyrogram session strings.
 
-> Status: architecture validation / proof-of-concept. This repository does not yet provide a working Telegram client or promise cross-library session compatibility.
+> Current status: first Android proof-of-concept scaffold. This is not yet a complete Telegram chat client.
 
-## Project goals
+## What is in this repository
 
-- Android-first client with a native Kotlin UI.
-- Explicit session format selection: Telethon or Pyrogram.
-- Keep session credentials local; never send them to a project backend or log them.
-- Validate the chosen session with the corresponding supported library/runtime before adding chat UI.
-- Build debug APKs with GitHub Actions and publish them as workflow artifacts.
+- Kotlin Android app shell with Telethon/Pyrogram format selection.
+- Embedded Python bridge using Chaquopy.
+- Local connection/profile probe using the matching source library.
+- GitHub Actions debug-APK workflow.
+- No backend: session strings and API hashes are passed directly to the on-device Python runtime and are not intentionally persisted or logged.
 
-## Important compatibility note
+## Compatibility facts
 
-Telethon and Pyrogram sessions are library-specific authorization formats. A session string is not a generic Telegram login token and cannot be assumed to import into TDLib or another client. The proof-of-concept must test each format independently using its originating library. No session conversion or compatibility is claimed until verified.
+Telethon and Pyrogram use distinct library-specific session-string formats. Each string must be loaded by its originating library; this project does not convert between them or claim that either can be pasted directly into TDLib. The first milestone verifies a session and fetches the current account profile. Chats, message history, sending, media, and notifications are not implemented yet.
 
 ## Security
 
-Treat every session string as a password that can grant account access. Use only sessions belonging to you or accounts you are explicitly authorized to manage. Do not paste real session strings into GitHub issues, commits, Actions logs, screenshots, or chat. The app should use encrypted local storage and provide a logout / delete-session action.
-
-## Initial milestones
-
-1. Document and verify library/runtime compatibility on Android.
-2. Build the native shell and session-format selector.
-3. Add local secure credential entry and validation UX.
-4. Add read-only account/dialog proof-of-concept.
-5. Add chat UI and normal messaging features after compatibility tests.
-6. Add release signing and distribution only after debug builds and tests pass.
+A session string is equivalent to a password for the Telegram account. Use only your own session or one you are explicitly authorized to manage. Never put real session strings or API hashes in GitHub, issues, Actions logs, screenshots, or chat. The current prototype keeps entered values in memory only and clears the session field after successful verification.
 
 ## Build
 
-The Android Gradle project and GitHub Actions workflow will be added after the runtime feasibility spike is selected.
+Pushes to `main` and manual workflow dispatch run the Android debug build. The resulting `app-debug.apk` is uploaded as the `SessionGram-debug-apk` workflow artifact.
+
+## Source reuse note
+
+The candidate project `Vinddictive/TgLiszt` was inspected for feasibility. Its GitHub repository currently declares no license, so its source code is not copied into this project. SessionGram uses the public Telethon and Pyrogram APIs documented by their maintainers instead.
+
+## Next milestones
+
+1. Get a clean Android build in CI.
+2. Test Telethon and Pyrogram separately on a physical Android device with test-owned sessions.
+3. Add safe dialog listing and message display.
+4. Add normal messaging and media features.
+5. Add encrypted local session persistence only if explicitly needed, with logout/delete controls.
