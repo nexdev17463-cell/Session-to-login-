@@ -110,7 +110,7 @@ class MainActivity : Activity() {
     private fun field(hintText: String, secret: Boolean) = EditText(this).apply {
         hint = hintText
         textSize = 14f
-        singleLine = !hintText.contains("Paste")
+        setSingleLine(!hintText.contains("Paste"))
         inputType = if (secret) 0x00000081 else 0x00000002
         setTextColor(0xFF17243A.toInt())
         setPadding(14, 10, 14, 10)
