@@ -1,2 +1,7 @@
+# Android build installs app/requirements.txt with Chaquopy.
+# pyaes is vendored under app/src/main/python/pyaes for Android compatibility.
 Telethon==1.45.0
 Pyrogram==2.0.106
+rsa==4.9.1
+pyasn1==0.6.1
+PySocks==1.7.1
