@@ -29,7 +29,7 @@ android {
 chaquopy {
     defaultConfig {
         version = "3.12"
-        buildPython("3.12")
+        buildPython("python")
         pip { install("-r", "requirements.txt") }
     }
 }
